@@ -23,5 +23,10 @@ class PortfolioItem(SQLModel, table=True):
     id: Optional[int] = Field(default=None, primary_key=True)
     user_id: int = Field(foreign_key="user.id")
     ticker: str = Field(index=True)
-    shares: float
+    company_name: Optional[str] = Field(default=None)
+    sector: Optional[str] = Field(default=None)
+    weightage: Optional[float] = Field(default=0.0)
+    shares: Optional[float] = Field(default=0.0)
+    price: Optional[float] = Field(default=0.0) 
+    asset_type: Optional[str] = Field(default="Equity") 
     added_on: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
